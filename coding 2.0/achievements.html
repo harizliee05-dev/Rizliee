@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christian Aaron | Achievements</title>
+    <link rel="icon" href="tian1.jpeg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #0071e3;
+            --bg: #050505;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --text-main: #f5f5f7;
+            --text-dim: #86868b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo a {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.5;
+            transition: 0.4s;
+        }
+
+        nav a:hover, nav a.active { opacity: 1; color: var(--accent); }
+
+        /* Audio Section */
+        .audio-section {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 100;
+        }
+
+        audio {
+            height: 30px;
+            width: 160px;
+            filter: invert(1) contrast(0.5);
+            opacity: 0.3;
+            transition: 0.5s;
+        }
+        audio:hover { opacity: 1; }
+
+        /* Page Header */
+        .page-header {
+            padding: 160px 8% 60px;
+            text-align: center;
+        }
+
+        .label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 64px);
+            line-height: 1.1;
+        }
+
+        /* Achievement List */
+        .achievement-list {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 5% 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .achievement-card {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: revealUp 0.8s forwards;
+        }
+
+        @keyframes revealUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .achievement-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--accent);
+            transform: scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        /* Image Styling with Viewfinder Effect */
+        .achievement-image {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .achievement-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(30%) brightness(0.8);
+            transition: 0.8s;
+        }
+
+        .achievement-card:hover .achievement-image img {
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.05);
+        }
+
+        /* Viewfinder Corners */
+        .achievement-image::before, .achievement-image::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 2;
+            pointer-events: none;
+            transition: 0.4s;
+        }
+        .achievement-image::before { top: 20px; left: 20px; border-right: 0; border-bottom: 0; }
+        .achievement-image::after { bottom: 20px; right: 20px; border-left: 0; border-top: 0; }
+        
+        .achievement-card:hover .achievement-image::before,
+        .achievement-card:hover .achievement-image::after {
+            border-color: var(--accent);
+        }
+
+        /* Content Styling */
+        .achievement-content {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .date-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .achievement-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .achievement-content p {
+            color: var(--text-dim);
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        footer {
+            padding: 80px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #444;
+            text-transform: uppercase;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 900px) {
+            .achievement-card { grid-template-columns: 1fr; }
+            .achievement-image { height: 250px; }
+            .achievement-content { padding: 30px; }
+            .achievement-content h3 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><a href="index.html">Christian Aaron</a></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="biodata.html">Biodata</a></li>
+                <li><a href="achievements.html" class="active">Achievements</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="audio-section">
+        <audio controls>
+            <source src="ODNG.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <main>
+        <div class="page-header">
+            <span class="label">Milestones</span>
+            <h2>Academic & Personal Achievements</h2>
+        </div>
+
+        <div class="achievement-list">
+            
+            <div class="achievement-card" style="animation-delay: 0.2s;">
+                <div class="achievement-image">
+                    <img src="tian16.jpeg" alt="Internship Success">
+                </div>
+                <div class="achievement-content">
+                    <span class="date-badge">2025 &bull; Internship</span>
+                    <h3>The Uninterrupted Contributor</h3>
+                    <p>Handled complex tasks with full confidence during internship. Recognized by advisors for exceptional performance and high-quality output.</p>
+                </div>
+            </div>
+
+            <div class="achievement-card" style="animation-delay: 0.4s;">
+                <div class="achievement-image">
+                    <img src="tian2.jpeg" alt="Dean's List Achievement">
+                </div>
+                <div class="achievement-content">
+                    <span class="date-badge">2023 - 2025 &bull; Academic</span>
+                    <h3>Road to ANC🧑‍🎓</h3>
+                    <p>Maintained a high CGPA of 3.71 throughout the first semesters of university. A demonstration of consistency and academic excellence in core media subjects.</p>
+                </div>
+            </div>
+
+            <div class="achievement-card" style="animation-delay: 0.6s;">
+                <div class="achievement-image">
+                    <img src="tian27.png" alt="Digital Impact">
+                </div>
+                <div class="achievement-content">
+                    <span class="date-badge">2025 &bull; Digital Impact</span>
+                    <h3>100,000 Views: Consistency</h3>
+                    <p>Reached a massive audience through high-quality vlogs, reviews, and creative edits, proving the power of consistent visual storytelling.</p>
+                </div>
+            </div>
+
+            <div class="achievement-card" style="animation-delay: 0.8s;">
+                <div class="achievement-image">
+                    <img src="tian11.jpeg" alt="Editing Mastery">
+                </div>
+                <div class="achievement-content">
+                    <span class="date-badge">2025 &bull; Technical Skill</span>
+                    <h3>Pixel-Perfect Storytelling</h3>
+                    <p>Specializing in high-end photo and video editing. Achieving cinematic, commercial-grade results regardless of budget or equipment constraints.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Christian Aaron &bull; Honors & Awards</p>
+	<p>Developed to fulfill the requirement of IMD318 Individual Website</p>  
+
+	<script type="text/javascript">
+
+	document.write("Current Date is <b>"+Date()+"</b>");
+	</script>
+    </footer>
+
+</body>
+</html>

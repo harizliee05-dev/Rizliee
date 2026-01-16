@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christian Aaron | Creative Folio</title>
+    <link rel="icon" href="tian1.jpeg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #0071e3;
+            --bg: #050505;
+            --text-main: #f5f5f7;
+            --text-dim: #86868b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Minimalist Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.5;
+            transition: 0.4s;
+        }
+
+        nav a:hover, nav a.active { opacity: 1; color: var(--accent); }
+
+        /* Audio Section - Discrete */
+        .audio-section {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            z-index: 100;
+        }
+
+        audio {
+            height: 30px;
+            width: 160px;
+            filter: invert(1) contrast(0.5);
+            opacity: 0.3;
+            transition: 0.5s;
+        }
+        audio:hover { opacity: 1; }
+
+        /* Professional Hero Layout */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            gap: 5%;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 6vw, 80px);
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .intro-text {
+            font-size: 18px;
+            color: var(--text-dim);
+            max-width: 450px;
+            margin-bottom: 40px;
+        }
+
+        /* Rectangle Cinematic Image */
+        .hero-image-container {
+            flex: 1;
+            position: relative;
+            height: 70vh;
+            perspective: 1000px;
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            transform: rotateY(-10deg) rotateX(5deg);
+            transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .image-wrapper:hover {
+            transform: rotateY(0deg) rotateX(0deg) scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 0 40px rgba(0, 113, 227, 0.2);
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.8) brightness(0.9);
+            transition: 0.8s;
+        }
+
+        .image-wrapper:hover .profile-photo {
+            filter: saturate(1.1) brightness(1);
+        }
+
+        /* Framing details */
+        .frame-detail {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--accent);
+            z-index: 10;
+            pointer-events: none;
+        }
+        .top-right { top: -10px; right: -10px; border-bottom: none; border-left: none; }
+        .bottom-left { bottom: -10px; left: -10px; border-top: none; border-right: none; }
+
+        /* Buttons */
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            padding: 18px 35px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            border: 1px solid var(--accent);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--accent);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 120px 8%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            background: #000;
+        }
+
+        .feature-card {
+            padding: 40px;
+            border-left: 1px solid rgba(255,255,255,0.05);
+            transition: 0.5s;
+        }
+
+        .feature-card:hover {
+            border-left: 1px solid var(--accent);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .feature-icon { font-size: 24px; margin-bottom: 20px; display: block; filter: grayscale(1); }
+        .feature-card h3 { font-size: 18px; margin-bottom: 15px; letter-spacing: 1px; }
+        .feature-card p { color: var(--text-dim); font-size: 14px; line-height: 1.6; }
+
+        footer {
+            padding: 80px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #444;
+            text-transform: uppercase;
+        }
+
+        /* Mobile Layout */
+        @media (max-width: 1024px) {
+            .hero { flex-direction: column; padding-top: 120px; text-align: center; height: auto; }
+            .hero-text { order: 2; margin-top: 50px; }
+            .hero-image-container { width: 100%; height: 400px; order: 1; }
+            .image-wrapper { transform: none; }
+            .features { grid-template-columns: 1fr; }
+            .cta-group { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><a href="index.html">Christian Aaron</a></div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="biodata.html">Biodata</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="audio-section">
+        <audio controls>
+            <source src="ODNG.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <main class="hero">
+        <div class="hero-text">
+            <span class="label">Based in Sarawak</span>
+            <h1>Christian Aaron</h1>
+            <p class="intro-text">
+                Photographer, Videographer and an Achiever. 
+                Capturing the essence of moments through creative visual narratives and cinematic innovation.
+            </p>
+            <div class="cta-group">
+                <a href="biodata.html" class="cta-button">Explore Journey</a>
+            </div>
+        </div>
+
+        <div class="hero-image-container">
+            <div class="frame-detail top-right"></div>
+            <div class="frame-detail bottom-left"></div>
+            <div class="image-wrapper">
+                <img src="tian15.jpeg" alt="Christian Aaron" class="profile-photo">
+            </div>
+        </div>
+    </main>
+
+    <section class="features">
+        <div class="feature-card">
+            <span class="feature-icon">📸</span>
+            <h3>Photography</h3>
+            <p>High-fidelity imagery capturing life with precision and artistic depth.</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">🎬</span>
+            <h3>Cinematography</h3>
+            <p>Dynamic storytelling through professional editing and motion visuals.</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">🚀</span>
+            <h3>Vision</h3>
+            <p>Maintaining a high level of success throughout university, both academically and personally.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Christian Aaron &bull; Est. Cinematic Arts</p>  
+	<p>Developed to fulfill the requirement of IMD318 Individual Website</p>  
+
+	<script type="text/javascript">
+
+	document.write("Current Date is <b>"+Date()+"</b>");
+	</script>
+    </footer>
+
+</body>
+</html>

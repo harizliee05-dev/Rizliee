@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christian Aaron | Biodata</title>
+    <link rel="icon" href="tian1.jpeg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #0071e3;
+            --bg: #050505;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --text-main: #f5f5f7;
+            --text-dim: #86868b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo a {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.5;
+            transition: 0.4s;
+        }
+
+        nav a:hover, nav a.active { opacity: 1; color: var(--accent); }
+
+        /* Page Header */
+        .page-header {
+            padding: 160px 8% 40px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 56px);
+            margin-bottom: 20px;
+        }
+
+        /* LANDSCAPE BOXES LAYOUT */
+        .biodata-container {
+            max-width: 1000px; /* Constrained width for better reading */
+            margin: 0 auto;
+            padding: 0 5% 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .biodata-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 40px 60px; /* Wide padding for landscape feel */
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: row; /* Side by side internal content */
+            align-items: flex-start;
+            gap: 60px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: reveal 0.8s forwards;
+        }
+
+        .biodata-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent);
+            transform: scale(1.01);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        @keyframes reveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .item-title {
+            flex: 0 0 200px; /* Fixed width for titles on the left */
+        }
+
+        .item-title h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .item-content {
+            flex: 1; /* Content takes up the rest of the landscape box */
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Internal grid for details */
+            gap: 20px 40px;
+        }
+
+        .info-row {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #444;
+            text-transform: uppercase;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 850px) {
+            .biodata-item {
+                flex-direction: column; /* Stack back to portrait on small screens */
+                padding: 30px;
+                gap: 20px;
+            }
+            .item-title { flex: none; width: 100%; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+            .item-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><a href="index.html">Christian Aaron</a></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="biodata.html" class="active">Biodata</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <span class="label">Curriculum Vitae</span>
+            <h2>Personal Biodata</h2>
+        </div>
+
+        <div class="biodata-container">
+            
+            <div class="biodata-item" style="animation-delay: 0.2s;">
+                <div class="item-title">
+                    <h3>Personal<br>Profile</h3>
+                </div>
+                <div class="item-content">
+                    <div class="info-row">
+                        <span class="info-label">Full Name</span>
+                        <span class="info-value">Christian Aaron Anak Ramba</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Birth Date</span>
+                        <span class="info-value">9 September 2005</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Stats</span>
+                        <span class="info-value">175 cm | 54 kg</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Location</span>
+                        <span class="info-value">Kuching, Sarawak</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="biodata-item" style="animation-delay: 0.4s;">
+                <div class="item-title">
+                    <h3>Academic<br>Background</h3>
+                </div>
+                <div class="item-content">
+                    <div class="info-row">
+                        <span class="info-label">Primary School</span>
+                        <span class="info-value">SK Temenggong Datuk Muip</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Secondary School</span>
+                        <span class="info-value">SMK Riam Miri</span>
+                    </div>
+                    <div class="info-row" style="grid-column: span 2;">
+                        <span class="info-label">Higher Education</span>
+                        <span class="info-value">Universiti Teknologi Mara (UiTM)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="biodata-item" style="animation-delay: 0.6s;">
+                <div class="item-title">
+                    <h3>Lifestyle &<br>Interests</h3>
+                </div>
+                <div class="item-content">
+                    <div class="info-row">
+                        <span class="info-label">Creative Arts</span>
+                        <span class="info-value">Photography & Film</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Music</span>
+                        <span class="info-value">One Direction (Night Changes)</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Cinema</span>
+                        <span class="info-value">Fast and Furious 4</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Taste</span>
+                        <span class="info-value">Lemon Chicken / Taro Tea</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Christian Aaron &bull; Professional Portfolio</p>
+	<p>Developed to fulfill the requirement of IMD318 Individual Website</p>  
+
+	<script type="text/javascript">
+
+	document.write("Current Date is <b>"+Date()+"</b>");
+	</script>
+    </footer>
+
+</body>
+</html>
